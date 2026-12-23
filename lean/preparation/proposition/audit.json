@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one fail primality; the natural truncation does not introduce false primes.",
+      "clause": "twin",
+      "conclusion": "Every admitted first summand belongs to a genuine pair of primes differing by two.",
+      "definitions": "Natural primality requires a number greater than one and no nontrivial divisor.",
+      "dependencies": "The natural-prime predicate and the usual positivity of primes are sufficient.",
+      "hypotheses": "The first summand itself must be prime, even if both neighbors are prime.",
+      "nonvacuity": "The first admissible summand three has the prime neighbor five.",
+      "quantifiers": "The first summand ranges over every natural number allowed by the sum.",
+      "scope_and_credit": "The October twenty-first paper states this condition and the October twenty-third OEIS entry restates it. The revised registration and citation agree with that provenance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At three the lower neighbor one fails and the upper neighbor five succeeds.",
+      "clause": "two",
+      "conclusion": "The disjunction exactly expresses twin-prime membership in the sixth source revision.",
+      "definitions": "Natural subtraction at values below two returns zero, which is not a prime.",
+      "dependencies": "The dependency is natural addition and truncated subtraction; primality excludes zero.",
+      "hypotheses": "Only one prime neighbor is required, and the summand itself must also be prime.",
+      "nonvacuity": "Both members three and five of the exceptional first twin pair are represented.",
+      "quantifiers": "For each first summand either of the two specified neighboring numbers may be prime.",
+      "scope_and_credit": "The October twenty-first paper states this condition and the October twenty-third OEIS entry restates it. The revised registration and citation agree with that provenance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two has no prime neighbor of gap four and therefore cannot be counted here.",
+      "clause": "cousin",
+      "conclusion": "The second coordinate is a member of a prime pair of gap four, as required.",
+      "definitions": "Natural primality on the second coordinate is the same prime predicate as on the first.",
+      "dependencies": "The prime predicate and its elementary positivity property fix the second domain.",
+      "hypotheses": "A prime second summand, together with one qualifying neighbor, is required.",
+      "nonvacuity": "Three and seven both satisfy the cousin-membership condition.",
+      "quantifiers": "The second summand ranges independently over natural numbers subject to the sum constraint.",
+      "scope_and_credit": "The October twenty-first paper states this condition and the October twenty-third OEIS entry restates it. The revised registration and citation agree with that provenance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At three the truncated lower candidate is zero; seven is an admissible upper neighbor.",
+      "clause": "four",
+      "conclusion": "An admitted prime second summand has exactly the source cousin-membership condition.",
+      "definitions": "The two options use gap four and the lower neighbor uses natural subtraction.",
+      "dependencies": "The truncation for inputs below four is harmless because zero is never prime.",
+      "hypotheses": "The logical disjunction permits either side and does not require both sides.",
+      "nonvacuity": "At seven the lower neighbor three and upper neighbor eleven are both prime but count once.",
+      "quantifiers": "For every prospective second summand the lower or upper neighbor is tested.",
+      "scope_and_credit": "The October twenty-first paper states this condition and the October twenty-third OEIS entry restates it. The revised registration and citation agree with that provenance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For index three, the pair of two threes gives the even target six.",
+      "clause": "total",
+      "conclusion": "The selected pair represents the specified even target, including both equal summands.",
+      "definitions": "Ordinary addition of the prime values must equal twice the specified index.",
+      "dependencies": "The equation in natural arithmetic recovers the second coordinate uniquely by subtraction.",
+      "hypotheses": "Both ordered coordinates must satisfy their distinct neighbor membership tests.",
+      "nonvacuity": "At index fifteen, the independently computed list contains both orders of thirteen and seventeen.",
+      "quantifiers": "All pairs are tested against the same index, with natural variables for both summands.",
+      "scope_and_credit": "The October twenty-first paper states this condition and the October twenty-third OEIS entry restates it. The revised registration and citation agree with that provenance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The even target four is correctly excluded, and six is covered by the equal pair.",
+      "clause": "lower",
+      "conclusion": "Every even target from six onwards is required without any finite upper bound.",
+      "definitions": "The index bound two is equivalent to the even target being strictly greater than four.",
+      "dependencies": "Natural multiplication by two gives a one-to-one conversion between indices and even targets.",
+      "hypotheses": "The membership assumptions remain unchanged as the index varies in this range.",
+      "nonvacuity": "Both boundary values were checked in the source table and independent trial division.",
+      "quantifiers": "The representation assertion only quantifies over natural indices strictly above two.",
+      "scope_and_credit": "The October twenty-first paper states this condition and the October twenty-third OEIS entry restates it. The revised registration and citation agree with that provenance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index three has a witness, while the excluded index two has no qualifying pair.",
+      "clause": "positive",
+      "conclusion": "A positive count is equivalent to the nonempty set of valid ordered representations.",
+      "definitions": "The count counts ordered first summands, with the second determined uniquely by the sum.",
+      "dependencies": "Finite search over the possible first summands is exhaustive since the other prime is positive.",
+      "hypotheses": "The existence statement uses primes of the two specified memberships and no stronger condition.",
+      "nonvacuity": "The finite membership equivalence and the equal-summand witness were independently checked in Lean.",
+      "quantifiers": "The witness is required for every natural index above two, with no finite bound.",
+      "scope_and_credit": "The October twenty-first paper states this condition and the October twenty-third OEIS entry restates it. The revised registration and citation agree with that provenance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e59e72d087a1cee8a141d2b63131e0a0f9cc2ca5c2f4721feabc5a3b2d98f0de",
+  "repository": "lean4human/L4H-20261223-080841-3BAE-TwinCousinGoldbachRepresentation",
+  "reviewer_operation": "site-review-OLFg8r-l5nEo4_BsI2nGHPeklcm_PILm4YfIOT_TeWs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven independent clause checks cover both prime variable domains, both gap membership disjunctions, the exact even sum, lower bound excluding four, and universal existence equivalent to positivity of the ordered count. No finite cutoff or four-prime-block condition is imposed. The mathematical content and the corrected registration attribution agree with the original October twenty-first conjecture and the corresponding OEIS restatement.",
+  "source_digest": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868",
+  "target_id": "proposition"
+}
