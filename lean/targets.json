@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "20ccc0a628dc3d38dbd397b5449cc07ec4587b15d50fcfe69a9f44cd271e26c2",
-      "source": {
-        "revision": "006da86bba15c491308210a228241eb63b999fff",
-        "path": "README.md",
-        "sha256": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868",
-        "authors": [
-          "Paul A. Bilokon"
-        ],
-        "locator": "OEIS A401368, revision six, lines five through seven, definition and first sentence of the second comment",
-        "prior_credit": "Paul A. Bilokon stated this as Conjecture 2.2 on October 21, 2026. Ali Ashter recorded the counting sequence and the conjecture in A401368 on October 23. The conjecture permits the two summands to be equal."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n\\ge 1$, let $a(n)$ count ordered pairs of primes $(p,q)$ with $p+q=2n$ for which at least one of $p-2,p+2$ is prime and at least one of $q-4,q+4$ is prime. Thus $p$ belongs to a twin prime pair and $q$ to a cousin prime pair. We allow $p=q$.\n\nIs $a(n)>0$ for every integer $n>2$? Equivalently, is every even integer greater than four the sum of a twin prime and a cousin prime?",
@@ -35,7 +23,43 @@
           "title": "每个大于四的偶数都能写成一个孪生素数与一个表亲素数之和吗？",
           "value": "问题覆盖从六开始的每个偶数，不允许有例外。两种邻数各自在哪一侧都可以。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first argument is three, giving the even sum six. No finite cutoff or four prime block assumption is used. Positivity of the count means that an ordered pair exists.",
+        "correspondence": {
+          "conclusion": "A qualifying pair exists for that index.",
+          "correspondence": "The predicate checks both summands for primality and each difference in both directions. Natural subtraction gives zero for a negative candidate, which is never prime. The first coordinate determines the second, so the count uses distinct values of the first coordinate without dividing by two. The first argument is three, giving the even sum six. No finite cutoff or four prime block assumption is used. Positivity of the count means that an ordered pair exists.",
+          "definitions": "Use positive primes and allow either neighbor in each test. The two summands may coincide and their prime pairs may overlap. Each ordered pair counts once regardless of how many neighbors qualify.",
+          "hypotheses": "An arbitrary natural index strictly above two.",
+          "reviewer": "site-review-OLFg8r-l5nEo4_BsI2nGHPeklcm_PILm4YfIOT_TeWs",
+          "scope": "The first argument is three, giving the even sum six. No finite cutoff or four prime block assumption is used. Positivity of the count means that an ordered pair exists.",
+          "source_statement": "For an integer $n\\ge 1$, let $a(n)$ count ordered pairs of primes $(p,q)$ with $p+q=2n$ for which at least one of $p-2,p+2$ is prime and at least one of $q-4,q+4$ is prime. Thus $p$ belongs to a twin prime pair and $q$ to a cousin prime pair. We allow $p=q$.\n\nIs $a(n)>0$ for every integer $n>2$? Equivalently, is every even integer greater than four the sum of a twin prime and a cousin prime?"
+        },
+        "dependencies": "Natural numbers, primality, addition, subtraction, finite lists and their lengths.",
+        "domains": "Use positive primes and allow either neighbor in each test. The two summands may coincide and their prime pairs may overlap. Each ordered pair counts once regardless of how many neighbors qualify.",
+        "evidence": {
+          "audit_sha256": "62a73f082b124145c769f88c789f29732c367ee8b7acd2ed62c4c29a8c092355",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e59e72d087a1cee8a141d2b63131e0a0f9cc2ca5c2f4721feabc5a3b2d98f0de"
+        },
+        "nonvacuity": "Three plus three is admissible because five and seven are prime. Four is excluded.",
+        "preparer": "site-publication-006da86bba15c491308210a228241eb63b999fff",
+        "reviewer": "site-review-OLFg8r-l5nEo4_BsI2nGHPeklcm_PILm4YfIOT_TeWs",
+        "source_sha256": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868",
+        "target_digest": "20ccc0a628dc3d38dbd397b5449cc07ec4587b15d50fcfe69a9f44cd271e26c2"
+      },
+      "source": {
+        "authors": [
+          "Paul A. Bilokon"
+        ],
+        "locator": "OEIS A401368, revision six, lines five through seven, definition and first sentence of the second comment",
+        "path": "README.md",
+        "prior_credit": "Paul A. Bilokon stated this as Conjecture 2.2 on October 21, 2026. Ali Ashter recorded the counting sequence and the conjecture in A401368 on October 23. The conjecture permits the two summands to be equal.",
+        "revision": "006da86bba15c491308210a228241eb63b999fff",
+        "sha256": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868"
+      },
+      "state": "ready",
+      "target_digest": "20ccc0a628dc3d38dbd397b5449cc07ec4587b15d50fcfe69a9f44cd271e26c2"
     }
   }
 }
