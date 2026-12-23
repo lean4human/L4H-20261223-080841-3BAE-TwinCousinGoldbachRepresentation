@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-080841-3BAE-TwinCousinGoldbachRepresentation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "20ccc0a628dc3d38dbd397b5449cc07ec4587b15d50fcfe69a9f44cd271e26c2",
+      "source": {
+        "revision": "006da86bba15c491308210a228241eb63b999fff",
+        "path": "README.md",
+        "sha256": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868",
+        "authors": [
+          "Paul A. Bilokon"
+        ],
+        "locator": "OEIS A401368, revision six, lines five through seven, definition and first sentence of the second comment",
+        "prior_credit": "Paul A. Bilokon stated this as Conjecture 2.2 on October 21, 2026. Ali Ashter recorded the counting sequence and the conjecture in A401368 on October 23. The conjecture permits the two summands to be equal."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge 1$, let $a(n)$ count ordered pairs of primes $(p,q)$ with $p+q=2n$ for which at least one of $p-2,p+2$ is prime and at least one of $q-4,q+4$ is prime. Thus $p$ belongs to a twin prime pair and $q$ to a cousin prime pair. We allow $p=q$.\n\nIs $a(n)>0$ for every integer $n>2$? Equivalently, is every even integer greater than four the sum of a twin prime and a cousin prime?",
+          "title": "Can every even integer above four be written as a twin prime plus a cousin prime?",
+          "value": "The question asks for every even target starting at six, with no exceptions and no condition on the positions of the two neighbors."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge 1$，用 $a(n)$ 表示满足下列条件的有序素数对 $(p,q)$ 的个数。要求 $p+q=2n$，且 $p-2,p+2$ 中至少有一个素数，$q-4,q+4$ 中也至少有一个素数。换句话说，$p$ 属于一对孪生素数，$q$ 属于一对相差四的素数。允许 $p=q$。\n\n是否对每个整数 $n>2$ 都有 $a(n)>0$？等价地，每个大于四的偶数是否都能写成一个孪生素数与一个表亲素数之和？",
+          "title": "每个大于四的偶数都能写成一个孪生素数与一个表亲素数之和吗？",
+          "value": "问题覆盖从六开始的每个偶数，不允许有例外。两种邻数各自在哪一侧都可以。"
+        }
+      }
+    }
+  }
 }
