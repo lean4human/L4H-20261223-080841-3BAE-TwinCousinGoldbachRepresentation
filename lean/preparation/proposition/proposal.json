@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a prime p",
+      "id": "twin",
+      "lean_fragment": "Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p-2 or p+2 prime",
+      "id": "two",
+      "lean_fragment": "Nat.Prime (p - 2) ∨ Nat.Prime (p + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a prime q",
+      "id": "cousin",
+      "lean_fragment": "Nat.Prime q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q-4 or q+4 prime",
+      "id": "four",
+      "lean_fragment": "Nat.Prime (q - 4) ∨ Nat.Prime (q + 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2n as p + q",
+      "id": "total",
+      "lean_fragment": "p + q = 2 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n > 2",
+      "id": "lower",
+      "lean_fragment": "2 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) > 0",
+      "id": "positive",
+      "lean_fragment": "∃ p q : Nat, ashterPair n p q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-006da86bba15c491308210a228241eb63b999fff",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for every even target starting at six, with no exceptions and no condition on the positions of the two neighbors.",
+      "credit": "Paul A. Bilokon stated this as Conjecture 2.2 on October 21, 2026. Ali Ashter recorded the counting sequence and the conjecture in A401368 on October 23. The conjecture permits the two summands to be equal.",
+      "motivation": "Goldbach allows any two primes. Can we always ask one summand to have a prime at distance two and the other at distance four?",
+      "statement": "For an integer $n\\ge 1$, let $a(n)$ count ordered pairs of primes $(p,q)$ with $p+q=2n$ for which at least one of $p-2,p+2$ is prime and at least one of $q-4,q+4$ is prime. Thus $p$ belongs to a twin prime pair and $q$ to a cousin prime pair. We allow $p=q$.\n\nIs $a(n)>0$ for every integer $n>2$? Equivalently, is every even integer greater than four the sum of a twin prime and a cousin prime?",
+      "title": "Can every even integer above four be written as a twin prime plus a cousin prime?"
+    },
+    "zh": {
+      "contribution": "问题覆盖从六开始的每个偶数，不允许有例外。两种邻数各自在哪一侧都可以。",
+      "credit": "Paul A. Bilokon 于 2026 年 10 月 21 日在猜想 2.2 中明确提出此问。Ali Ashter 于 10 月 23 日在 A401368 中记录了计数数列和这一猜想。猜想允许两个加数相等。",
+      "motivation": "哥德巴赫猜想允许任选两个素数。能否再要求一个加数与某个素数相差二，另一个与某个素数相差四？",
+      "statement": "对整数 $n\\ge 1$，用 $a(n)$ 表示满足下列条件的有序素数对 $(p,q)$ 的个数。要求 $p+q=2n$，且 $p-2,p+2$ 中至少有一个素数，$q-4,q+4$ 中也至少有一个素数。换句话说，$p$ 属于一对孪生素数，$q$ 属于一对相差四的素数。允许 $p=q$。\n\n是否对每个整数 $n>2$ 都有 $a(n)>0$？等价地，每个大于四的偶数是否都能写成一个孪生素数与一个表亲素数之和？",
+      "title": "每个大于四的偶数都能写成一个孪生素数与一个表亲素数之和吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-080841-3BAE-TwinCousinGoldbachRepresentation",
+  "review_scope": {
+    "boundary_cases": "The first argument is three, giving the even sum six. No finite cutoff or four prime block assumption is used. Positivity of the count means that an ordered pair exists.",
+    "correspondence": {
+      "conclusion": "A qualifying pair exists for that index.",
+      "correspondence": "The predicate checks both summands for primality and each difference in both directions. Natural subtraction gives zero for a negative candidate, which is never prime. The first coordinate determines the second, so the count uses distinct values of the first coordinate without dividing by two. The first argument is three, giving the even sum six. No finite cutoff or four prime block assumption is used. Positivity of the count means that an ordered pair exists.",
+      "definitions": "Use positive primes and allow either neighbor in each test. The two summands may coincide and their prime pairs may overlap. Each ordered pair counts once regardless of how many neighbors qualify.",
+      "hypotheses": "An arbitrary natural index strictly above two.",
+      "reviewer": "site-review-OLFg8r-l5nEo4_BsI2nGHPeklcm_PILm4YfIOT_TeWs",
+      "scope": "The first argument is three, giving the even sum six. No finite cutoff or four prime block assumption is used. Positivity of the count means that an ordered pair exists.",
+      "source_statement": "For an integer $n\\ge 1$, let $a(n)$ count ordered pairs of primes $(p,q)$ with $p+q=2n$ for which at least one of $p-2,p+2$ is prime and at least one of $q-4,q+4$ is prime. Thus $p$ belongs to a twin prime pair and $q$ to a cousin prime pair. We allow $p=q$.\n\nIs $a(n)>0$ for every integer $n>2$? Equivalently, is every even integer greater than four the sum of a twin prime and a cousin prime?"
+    },
+    "dependencies": "Natural numbers, primality, addition, subtraction, finite lists and their lengths.",
+    "domains": "Use positive primes and allow either neighbor in each test. The two summands may coincide and their prime pairs may overlap. Each ordered pair counts once regardless of how many neighbors qualify.",
+    "nonvacuity": "Three plus three is admissible because five and seven are prime. Four is excluded.",
+    "preparer": "site-publication-006da86bba15c491308210a228241eb63b999fff",
+    "reviewer": "site-review-OLFg8r-l5nEo4_BsI2nGHPeklcm_PILm4YfIOT_TeWs",
+    "source_sha256": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868",
+    "target_digest": "20ccc0a628dc3d38dbd397b5449cc07ec4587b15d50fcfe69a9f44cd271e26c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul A. Bilokon"
+    ],
+    "locator": "OEIS A401368, revision six, lines five through seven, definition and first sentence of the second comment",
+    "path": "README.md",
+    "prior_credit": "Paul A. Bilokon stated this as Conjecture 2.2 on October 21, 2026. Ali Ashter recorded the counting sequence and the conjecture in A401368 on October 23. The conjecture permits the two summands to be equal.",
+    "revision": "006da86bba15c491308210a228241eb63b999fff",
+    "sha256": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868"
+  },
+  "source_digest": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868",
+  "sources": {
+    "README.md": {
+      "sha256": "6203415a745fda37af98c261f056945b04252d1438014769f04b0c7edf632868"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef ashterPair (n p q : Nat) : Prop :=\n  Nat.Prime p ∧ (Nat.Prime (p - 2) ∨ Nat.Prime (p + 2)) ∧\n  Nat.Prime q ∧ (Nat.Prime (q - 4) ∨ Nat.Prime (q + 4)) ∧\n  p + q = 2 * n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 2 < n → ∃ p q : Nat, ashterPair n p q\n",
+    "state": "preparing",
+    "target_digest": "20ccc0a628dc3d38dbd397b5449cc07ec4587b15d50fcfe69a9f44cd271e26c2"
+  },
+  "target_id": "proposition"
+}
